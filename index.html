@@ -68,23 +68,21 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0;font-weight:800;color
 .go span{transition:transform .25s}
 a:hover .go span{transform:translate(3px,-3px);color:var(--org)}
 
-/* panels — boardui widgets, glass */
-#paineis{position:relative;isolation:isolate}
-#paineis::before{content:"";position:absolute;inset:70px -6% -10px;z-index:-1;pointer-events:none;filter:blur(36px);opacity:1;
-background:radial-gradient(22% 38% at 18% 30%,#2f7fe0,transparent 72%),radial-gradient(20% 36% at 50% 24%,#6f8cff,transparent 72%),radial-gradient(18% 34% at 50% 78%,#f5a800,transparent 72%),radial-gradient(22% 40% at 82% 28%,#5aa2ff,transparent 72%),radial-gradient(16% 30% at 30% 85%,#00a3c4,transparent 72%)}
+/* panels — frosted glass on gray band */
+#paineis{position:relative;background:#5c5d60;box-shadow:0 0 0 100vmax #5c5d60;clip-path:inset(0 -100vmax);margin-top:56px;padding:56px 0 64px}
+#paineis h2{color:#fff}#paineis .head p,#paineis .count{color:#d7d9dc}
 .panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-.panel{position:relative;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
-background:light-dark(rgba(255,255,255,.45),rgba(14,29,49,.35));
--webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
-border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.14));
-box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.18)),0 10px 30px light-dark(rgba(0,40,90,.12),rgba(0,0,0,.35));
-transition:box-shadow .3s,transform .3s,border-color .3s}
-.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%);transform:translateX(-120%);transition:transform .8s}
-.panel:hover{transform:translateY(-4px);border-color:light-dark(#fff,rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 40px light-dark(rgba(0,40,90,.18),rgba(0,0,0,.5))}
-.panel:hover::after{transform:translateX(120%)}
-.thumb{height:128px;position:relative;overflow:hidden;background:light-dark(rgba(0,51,102,.7),rgba(0,51,102,.3));border-bottom:1px solid rgba(255,255,255,.12)}
+.panel{position:relative;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;color:#fff;
+background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+border:1.5px solid rgba(255,255,255,.28);
+box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.18);
+transition:transform .3s,box-shadow .3s,background .3s}
+.panel:hover{transform:translateY(-4px);background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.12));box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.7),inset -1px -1px 0 rgba(255,255,255,.18),0 16px 34px rgba(0,0,0,.25)}
+.thumb{height:128px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.18)}
 .thumb svg{position:absolute;inset:0;width:100%;height:100%}
-.tag{position:absolute;left:16px;top:14px;font:600 12px Inter,sans-serif;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:4px 10px}
+.tag{position:absolute;left:16px;top:14px;font:600 12px Inter,sans-serif;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:4px 10px}
+#paineis .panel p{color:#e4e6e9}#paineis .go{color:#fff}
 .panel .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .panel h3{margin:0;font-size:19px}
 .panel p{margin:0;color:var(--mute);font-size:15px}
@@ -220,7 +218,7 @@ const art={
   bars:'<g fill="#fff" opacity=".85">'+[38,62,48,80,58,92,70].map((h,i)=>`<rect x="${150+i*26}" y="${118-h}" width="16" height="${h}" rx="4" opacity="${.35+i*.09}"/>`).join('')+'</g>',
   line:'<polyline points="140,100 180,82 215,90 250,60 285,68 320,38 355,46" fill="none" stroke="#f5a800" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff">'+[[140,100],[250,60],[355,46]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5"/>`).join('')+'</g>',
   donut:'<circle cx="300" cy="66" r="40" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="16"/><circle cx="300" cy="66" r="40" fill="none" stroke="#f5a800" stroke-width="16" stroke-dasharray="170 252" transform="rotate(-90 300 66)"/>',
-  tiles:'<g fill="#fff">'+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${160+(i%4)*48}" y="${26+Math.floor(i/4)*48}" width="40" height="40" rx="8" opacity="${i==5?.95:.22}"/>`).join('')+'</g><path d="M311 86l10 6-10 6z" fill="#003366"/>',
+  tiles:'<g fill="#fff">'+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${160+(i%4)*48}" y="${26+Math.floor(i/4)*48}" width="40" height="40" rx="8" opacity="${i==5?.95:.22}"/>`).join('')+'</g><path d="M311 86l10 6-10 6z" fill="#5c5d60"/>',
   steps:'<g fill="none" stroke="#fff" stroke-width="3" opacity=".8"><path d="M150 106h50V82h50V58h50V34h50"/></g><circle cx="350" cy="34" r="7" fill="#f5a800"/>',
   square:'<rect x="250" y="22" width="80" height="80" rx="14" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="268" y="40" width="80" height="80" rx="14" fill="rgba(245,168,0,.9)"/>'
 };
