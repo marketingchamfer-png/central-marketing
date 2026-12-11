@@ -117,6 +117,28 @@ footer .sig{font-size:15px;max-width:300px}
 .big{font:800 clamp(64px,17vw,230px)/.8 Montserrat,sans-serif;color:#fff;opacity:.08;letter-spacing:-.04em;margin:48px 0 -0.08em;white-space:nowrap;user-select:none}
 .legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.15);padding:18px 0;font-size:13px;color:#9fb5cf}
 @media(max-width:760px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols>div:first-child{grid-column:1/-1}}
+
+/* liquid glass buttons */
+.search,.pills,.copy,.go{--hi:rgba(255,255,255,.95)}
+.search{border-radius:999px;padding:6px 8px 6px 22px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72));border:1px solid rgba(255,255,255,.95);
+box-shadow:inset 0 2px 1px var(--hi),inset 0 -3px 6px rgba(0,30,70,.08),0 10px 30px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+kbd{border-radius:999px;padding:4px 10px;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.12)}
+.pills{display:inline-flex;gap:0;padding:5px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);
+box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pills button{border:1px solid transparent;background:transparent;border-radius:999px;padding:10px 20px;transition:background .3s,color .3s,box-shadow .3s}
+.pills button:hover{background:rgba(255,255,255,.12)}
+.pills button[aria-pressed=true]{color:#0d2a4d;background:linear-gradient(180deg,#c9dcf5,#8fb3e6);border-color:rgba(255,255,255,.85);
+box-shadow:inset 0 2px 1px rgba(255,255,255,.85),inset 0 -2px 4px rgba(0,40,100,.18),0 4px 12px rgba(30,80,160,.35)}
+.go{align-self:flex-start;margin-top:auto;padding:8px 16px;border-radius:999px;color:#0d2a4d!important;font-weight:600;
+background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.95);
+box-shadow:inset 0 2px 1px var(--hi),inset 0 -2px 4px rgba(0,30,70,.08),0 3px 10px rgba(0,30,70,.12);transition:background .3s,box-shadow .3s}
+a:hover .go{background:linear-gradient(180deg,#d6e5f8,#9dbde9);box-shadow:inset 0 2px 1px rgba(255,255,255,.85),inset 0 -2px 4px rgba(0,40,100,.16),0 5px 14px rgba(30,80,160,.3)}
+a:hover .go span{color:#0d2a4d}
+.tool .go{border-color:#e3e8ee}
+.copy{border-radius:999px;padding:0 18px;color:#1c1c1c;background:linear-gradient(180deg,#fff,#eef1f5);border:1px solid #fff;
+box-shadow:inset 0 2px 1px var(--hi),inset 0 -2px 4px rgba(0,30,70,.08),0 2px 8px rgba(0,30,70,.12),0 0 0 1px #e3e8ee}
+.copy:hover{background:linear-gradient(180deg,#d6e5f8,#9dbde9);color:#0d2a4d}
+.copy.ok{background:linear-gradient(180deg,#d9f2e4,#a7dcbd);color:#0f5a33}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -232,7 +254,7 @@ document.getElementById('tools').innerHTML=tools.map(t=>`<a class="tool" data-k=
 
 document.getElementById('panels').innerHTML=panels.map(p=>`<a class="panel" data-k="${esc((p.n+' '+p.d+' '+p.k).toLowerCase())}" href="${esc(p.u)}" target="_blank" rel="noopener">
   <div class="thumb"><span class="tag">${esc(p.t)}</span><svg viewBox="0 0 400 128" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${art[p.s]}</svg></div>
-  <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="go" style="padding-top:10px">Abrir ${arrow}</div></div></a>`).join('');
+  <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="go" style="margin-top:12px">Abrir ${arrow}</div></div></a>`).join('');
 
 document.getElementById('folders').innerHTML=folders.map((f,i)=>`<div class="row" data-k="${esc((f.n+' '+f.p).toLowerCase())}">
   <div class="ico">${folderIco}</div>
