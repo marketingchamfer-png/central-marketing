@@ -181,10 +181,6 @@ a:hover .go span{color:#2f6bff}
       <div class="date" id="date">Hoje</div>
       <h1>Central de Marketing</h1>
       <p class="sub">Ferramentas, painéis e pastas do dia a dia num lugar só.</p>
-      <div class="prog" aria-label="Andamento do mês">
-        <div class="bar"><i id="pbar"></i></div>
-        <div class="plab"><span id="pmes">Mês</span><b id="ppct">0%</b></div>
-      </div>
       <label class="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Buscar: Canva, vídeos, Mercado Livre…" aria-label="Buscar atalhos" autocomplete="off">
@@ -296,11 +292,6 @@ document.getElementById('f-tool').innerHTML=tools.map(t=>`<li><a href="${esc(t.u
 document.getElementById('f-panel').innerHTML=panels.slice(0,5).map(p=>`<li><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.n)}</a></li>`).join('');
 
 const d=new Date();
-{const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();const pc=Math.round(d.getDate()/dim*100);
-const mn=d.toLocaleDateString('pt-BR',{month:'long'});
-document.getElementById('pmes').textContent=mn.charAt(0).toUpperCase()+mn.slice(1)+': dia '+d.getDate()+' de '+dim;
-document.getElementById('ppct').textContent=pc+'% do mês';
-requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('pbar').style.width=pc+'%'}));}
 const s=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 const h=d.getHours();
 document.getElementById('date').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+' · '+s.charAt(0).toUpperCase()+s.slice(1);
