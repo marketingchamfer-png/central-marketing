@@ -237,7 +237,7 @@ document.getElementById('tools').innerHTML=tools.map(t=>`<a class="tool" data-k=
 
 document.getElementById('panels').innerHTML=panels.map(p=>`<a class="panel" data-k="${esc((p.n+' '+p.d+' '+p.k).toLowerCase())}" href="${esc(p.u)}" target="_blank" rel="noopener">
   <div class="thumb"><span class="tag">${esc(p.t)}</span><svg viewBox="0 0 400 128" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${art[p.s]}</svg></div>
-  <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="url">${esc(host(p.u))}</div><div class="go">Abrir ${arrow}</div></div></a>`).join('');
+  <div class="body"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="go" style="padding-top:10px">Abrir ${arrow}</div></div></a>`).join('');
 
 document.getElementById('folders').innerHTML=folders.map((f,i)=>`<div class="row" data-k="${esc((f.n+' '+f.p).toLowerCase())}">
   <div class="ico">${folderIco}</div>
